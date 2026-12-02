@@ -7,6 +7,7 @@ import tn.esprit.autoloc.repository.ReservationRepository;
 
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.time.LocalDate;
 
 @Service
 @RequiredArgsConstructor
@@ -44,5 +45,33 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public List<Reservation> findAll() {
         return reservationRepository.findAll();
+    }
+
+    // ===================== Atelier Keyword =====================
+
+    /** 14 - reservations dont la date de debut est posterieure a une date. */
+    @Override
+    public List<Reservation> findByDateDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    /** 15 - reservations dont la date de fin est anterieure a une date. */
+    @Override
+    public List<Reservation> findByDateFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
+    }
+
+    // ===================== Atelier JPQL =====================
+
+    /** 2 - reservations d'un client donne. */
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }
+
+    /** 4 - nombre de reservations par client. */
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
     }
 }

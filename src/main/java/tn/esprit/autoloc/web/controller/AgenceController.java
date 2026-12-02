@@ -47,4 +47,18 @@ public class AgenceController {
         agenceService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    // ===================== Atelier Keyword =====================
+
+    // 4
+    @GetMapping("/ville/{ville}")
+    public List<Agence> findByVille(@PathVariable String ville) {
+        return agenceService.findByVille(ville);
+    }
+
+    // 7
+    @GetMapping("/nom-se-terminant-par/{suffixe}")
+    public List<Agence> findByNomSeTerminantPar(@PathVariable String suffixe) {
+        return agenceService.findByNomSeTerminantPar(suffixe);
+    }
 }

@@ -8,6 +8,8 @@ import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
 import java.util.List;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api/maintenances")
@@ -40,5 +42,15 @@ public class MaintenanceController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         maintenanceService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // ===================== Atelier Keyword =====================
+
+    // 16  ex : /api/maintenances/fin-entre?debut=2026-04-01&fin=2026-05-01
+    @GetMapping("/fin-entre")
+    public List<Maintenance> findByDateFinEntre(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.findByDateFinEntre(debut, fin);
     }
 }

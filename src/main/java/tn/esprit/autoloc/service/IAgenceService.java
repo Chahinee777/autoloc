@@ -12,4 +12,8 @@ public interface IAgenceService {
     List<Agence> findAll();
 
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+
+    // ---------- Atelier Keyword ----------
+    List<Agence> findByVille(String ville);                 // 4
+    List<Agence> findByNomSeTerminantPar(String suffixe);   // 7
 }

@@ -7,6 +7,7 @@ import tn.esprit.autoloc.repository.MaintenanceRepository;
 
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.time.LocalDate;
 
 @Service
 @RequiredArgsConstructor
@@ -43,5 +44,13 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public List<Maintenance> findAll() {
         return maintenanceRepository.findAll();
+    }
+
+    // ===================== Atelier Keyword =====================
+
+    /** 16 - maintenances dont la date de fin est comprise entre deux dates. */
+    @Override
+    public List<Maintenance> findByDateFinEntre(LocalDate debut, LocalDate fin) {
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

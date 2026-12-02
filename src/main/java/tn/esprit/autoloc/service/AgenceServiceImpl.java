@@ -1,6 +1,8 @@
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
@@ -8,10 +10,12 @@ import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgenceService {
@@ -68,5 +72,29 @@ public class AgenceServiceImpl implements IAgenceService {
         savedAgence.getVehicules().addAll(savedVehicules);
 
         return savedAgence;
+    }
+
+    // ===================== Atelier Keyword =====================
+
+    /** 4 - agences d'une ville donnee. */
+    @Override
+    public List<Agence> findByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    /** 7 - agences dont le nom se termine par une chaine saisie. */
+    @Override
+    public List<Agence> findByNomSeTerminantPar(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
+    }
+
+    // ===================== Scheduled task =====================
+
+    /** Q2 : 2 minutes after the end of each execution (first run at startup). */
+    @Scheduled(fixedDelay = 120000)
+    public void suivreNombreAgences() {
+        List<Agence> agences = agenceRepository.findAll();
+        log.info("[SUIVI] Nombre total d'agences : {} | Date et heure de vérification : {}",
+                agences.size(), LocalDateTime.now());
     }
 }

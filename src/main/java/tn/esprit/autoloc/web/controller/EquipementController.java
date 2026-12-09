@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.service.IEquipementService;
+import tn.esprit.autoloc.web.dto.EquipementRequest;
 
 import java.util.List;
 
@@ -17,8 +18,8 @@ public class EquipementController {
     private final IEquipementService equipementService;
 
     @PostMapping
-    public ResponseEntity<Equipement> create(@RequestBody Equipement equipement) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(equipementService.create(equipement));
+    public ResponseEntity<Equipement> create(@RequestBody EquipementRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(equipementService.create(request.toEntity()));
     }
 
     @GetMapping
@@ -32,8 +33,8 @@ public class EquipementController {
     }
 
     @PutMapping("/{id}")
-    public Equipement update(@PathVariable Long id, @RequestBody Equipement equipement) {
-        return equipementService.update(id, equipement);
+    public Equipement update(@PathVariable Long id, @RequestBody EquipementRequest request) {
+        return equipementService.update(id, request.toEntity());
     }
 
     @DeleteMapping("/{id}")

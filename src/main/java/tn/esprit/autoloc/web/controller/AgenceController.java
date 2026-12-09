@@ -6,6 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.service.IAgenceService;
+import tn.esprit.autoloc.web.dto.AgenceRequest;
+import tn.esprit.autoloc.web.dto.AgenceAvecVehiculesRequest;
 
 import java.util.List;
 
@@ -17,14 +19,14 @@ public class AgenceController {
     private final IAgenceService agenceService;
 
     @PostMapping
-    public ResponseEntity<Agence> create(@RequestBody Agence agence) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.create(agence));
+    public ResponseEntity<Agence> create(@RequestBody AgenceRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.create(request.toEntity()));
     }
 
     @PostMapping("/avec-vehicules")
-    public ResponseEntity<Agence> ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
+    public ResponseEntity<Agence> ajouterAgenceEtAffecterVehicules(@RequestBody AgenceAvecVehiculesRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(agenceService.ajouterAgenceEtAffecterVehicules(agence));
+                .body(agenceService.ajouterAgenceEtAffecterVehicules(request.toEntity()));
     }
 
     @GetMapping
@@ -38,8 +40,8 @@ public class AgenceController {
     }
 
     @PutMapping("/{id}")
-    public Agence update(@PathVariable Long id, @RequestBody Agence agence) {
-        return agenceService.update(id, agence);
+    public Agence update(@PathVariable Long id, @RequestBody AgenceRequest request) {
+        return agenceService.update(id, request.toEntity());
     }
 
     @DeleteMapping("/{id}")

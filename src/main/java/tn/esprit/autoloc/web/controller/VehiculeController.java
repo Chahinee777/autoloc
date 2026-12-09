@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.web.dto.VehiculeRequest;
 
 import java.util.List;
 import tn.esprit.autoloc.domain.CategorieVehicule;
@@ -19,8 +20,8 @@ public class VehiculeController {
     private final IVehiculeService vehiculeService;
 
     @PostMapping
-    public ResponseEntity<Vehicule> create(@RequestBody Vehicule vehicule) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(vehiculeService.create(vehicule));
+    public ResponseEntity<Vehicule> create(@RequestBody VehiculeRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(vehiculeService.create(request.toEntity()));
     }
 
     @GetMapping
@@ -34,8 +35,8 @@ public class VehiculeController {
     }
 
     @PutMapping("/{id}")
-    public Vehicule update(@PathVariable Long id, @RequestBody Vehicule vehicule) {
-        return vehiculeService.update(id, vehicule);
+    public Vehicule update(@PathVariable Long id, @RequestBody VehiculeRequest request) {
+        return vehiculeService.update(id, request.toEntity());
     }
 
     @DeleteMapping("/{id}")

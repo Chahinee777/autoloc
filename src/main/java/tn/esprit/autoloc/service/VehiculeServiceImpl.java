@@ -11,6 +11,7 @@ import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.NoSuchElementException;
 import tn.esprit.autoloc.domain.CategorieVehicule;
@@ -21,6 +22,8 @@ import java.math.BigDecimal;
 @Service
 @RequiredArgsConstructor
 public class VehiculeServiceImpl implements IVehiculeService {
+
+    private static final ZoneId ZONE_TUNISIE = ZoneId.of("Africa/Tunis");
 
     private final VehiculeRepository vehiculeRepository;
     private final EquipementRepository equipementRepository;
@@ -183,7 +186,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public void actualiserEtatVehicules() {
         List<Vehicule> vehicules = vehiculeRepository.findAll();
         log.info("[ACTUALISATION] Nombre total de véhicules : {} | Date et heure : {}",
-                vehicules.size(), LocalDateTime.now());
+                vehicules.size(), LocalDateTime.now(ZONE_TUNISIE));
     }
 
     /** Q3 : every Monday at 09:00. */
@@ -192,7 +195,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
         List<Vehicule> vehicules = vehiculeRepository.findAll();
         log.info("===== RAPPORT HEBDOMADAIRE DES VÉHICULES =====");
         log.info("Nombre total de véhicules : {}", vehicules.size());
-        log.info("Généré le : {}", LocalDateTime.now());
+        log.info("Généré le : {}", LocalDateTime.now(ZONE_TUNISIE));
         log.info("==============================================");
     }
 }

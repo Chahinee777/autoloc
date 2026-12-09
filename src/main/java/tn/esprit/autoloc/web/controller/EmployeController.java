@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.service.IEmployeService;
+import tn.esprit.autoloc.web.dto.EmployeRequest;
 
 import java.util.List;
 
@@ -17,8 +18,8 @@ public class EmployeController {
     private final IEmployeService employeService;
 
     @PostMapping
-    public ResponseEntity<Employe> create(@RequestBody Employe employe) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(employeService.create(employe));
+    public ResponseEntity<Employe> create(@RequestBody EmployeRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(employeService.create(request.toEntity()));
     }
 
     @GetMapping
@@ -32,8 +33,8 @@ public class EmployeController {
     }
 
     @PutMapping("/{id}")
-    public Employe update(@PathVariable Long id, @RequestBody Employe employe) {
-        return employeService.update(id, employe);
+    public Employe update(@PathVariable Long id, @RequestBody EmployeRequest request) {
+        return employeService.update(id, request.toEntity());
     }
 
     @DeleteMapping("/{id}")

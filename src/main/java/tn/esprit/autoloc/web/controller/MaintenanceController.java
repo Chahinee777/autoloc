@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
+import tn.esprit.autoloc.web.dto.MaintenanceRequest;
 
 import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -19,8 +20,8 @@ public class MaintenanceController {
     private final IMaintenanceService maintenanceService;
 
     @PostMapping
-    public ResponseEntity<Maintenance> create(@RequestBody Maintenance maintenance) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(maintenanceService.create(maintenance));
+    public ResponseEntity<Maintenance> create(@RequestBody MaintenanceRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(maintenanceService.create(request.toEntity()));
     }
 
     @GetMapping
@@ -34,8 +35,8 @@ public class MaintenanceController {
     }
 
     @PutMapping("/{id}")
-    public Maintenance update(@PathVariable Long id, @RequestBody Maintenance maintenance) {
-        return maintenanceService.update(id, maintenance);
+    public Maintenance update(@PathVariable Long id, @RequestBody MaintenanceRequest request) {
+        return maintenanceService.update(id, request.toEntity());
     }
 
     @DeleteMapping("/{id}")

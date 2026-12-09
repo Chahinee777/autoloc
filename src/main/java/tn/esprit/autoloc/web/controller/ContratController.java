@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.service.IContratService;
+import tn.esprit.autoloc.web.dto.ContratRequest;
 
 import java.util.List;
 
@@ -17,8 +18,8 @@ public class ContratController {
     private final IContratService contratService;
 
     @PostMapping
-    public ResponseEntity<Contrat> create(@RequestBody Contrat contrat) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(contratService.create(contrat));
+    public ResponseEntity<Contrat> create(@RequestBody ContratRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(contratService.create(request.toEntity()));
     }
 
     @GetMapping
@@ -32,8 +33,8 @@ public class ContratController {
     }
 
     @PutMapping("/{id}")
-    public Contrat update(@PathVariable Long id, @RequestBody Contrat contrat) {
-        return contratService.update(id, contrat);
+    public Contrat update(@PathVariable Long id, @RequestBody ContratRequest request) {
+        return contratService.update(id, request.toEntity());
     }
 
     @DeleteMapping("/{id}")

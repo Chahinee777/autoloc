@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Paiement;
 import tn.esprit.autoloc.service.IPaiementService;
+import tn.esprit.autoloc.web.dto.PaiementRequest;
 
 import java.util.List;
 
@@ -17,8 +18,8 @@ public class PaiementController {
     private final IPaiementService paiementService;
 
     @PostMapping
-    public ResponseEntity<Paiement> create(@RequestBody Paiement paiement) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(paiementService.create(paiement));
+    public ResponseEntity<Paiement> create(@RequestBody PaiementRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(paiementService.create(request.toEntity()));
     }
 
     @GetMapping
@@ -32,8 +33,8 @@ public class PaiementController {
     }
 
     @PutMapping("/{id}")
-    public Paiement update(@PathVariable Long id, @RequestBody Paiement paiement) {
-        return paiementService.update(id, paiement);
+    public Paiement update(@PathVariable Long id, @RequestBody PaiementRequest request) {
+        return paiementService.update(id, request.toEntity());
     }
 
     @DeleteMapping("/{id}")

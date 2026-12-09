@@ -11,6 +11,7 @@ import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -19,6 +20,8 @@ import java.util.NoSuchElementException;
 @Service
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgenceService {
+
+    private static final ZoneId ZONE_TUNISIE = ZoneId.of("Africa/Tunis");
 
     private final AgenceRepository agenceRepository;
     private final VehiculeRepository vehiculeRepository;
@@ -95,6 +98,6 @@ public class AgenceServiceImpl implements IAgenceService {
     public void suivreNombreAgences() {
         List<Agence> agences = agenceRepository.findAll();
         log.info("[SUIVI] Nombre total d'agences : {} | Date et heure de vérification : {}",
-                agences.size(), LocalDateTime.now());
+                agences.size(), LocalDateTime.now(ZONE_TUNISIE));
     }
 }
